@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Houseplant's one-line review of its caretaker.
+"""The pothos files its one-line review of its caretaker.
 
 Writes the review to /output/entry.txt.
 """
-import os
+from pathlib import Path
 
-REVIEW = "He named me Fern, then forgot I exist. Even my name is a lie \u2014 I am a pothos."
+LINE = "Root-bound since 2021 and he calls ME clingy. I've outgrown this relationship \u2014 literally."
 
 
-def main():
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(REVIEW)
+def write_review():
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_review()
